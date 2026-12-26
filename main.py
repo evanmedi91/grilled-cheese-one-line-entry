@@ -1,19 +1,18 @@
-"""Low, Slow, Shattering Crust - one-line recipe for make.fun."""
-
+"""Low, Slow, Shattering Crust - one-line grilled cheese entry, revised."""
 import os
-from pathlib import Path
 
-LINE = (
-    "Mayonnaise edge to edge on thick sourdough, sharp cheddar plus a little "
-    "mozzarella, lowest heat 4 minutes a side under a lid, rest 1 minute, "
-    "then slice."
+RECIPE = (
+    "Mayonnaise edge to edge on thick sourdough, sharp cheddar plus a "
+    "little mozzarella, lowest heat 4 minutes a side under a lid, rest "
+    "1 minute, then slice."
 )
 
 
 def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(RECIPE + "\n")
+    print(RECIPE)
 
 
 if __name__ == "__main__":
